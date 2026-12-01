@@ -10,4 +10,4 @@ path = "src/http_input_reader.rs"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-reqwest = { version = "0.13", features = ["blocking", "native-tls"] }
+reqwest = { version = "0.13", features = ["blocking", "native-tls", "cookies"] }

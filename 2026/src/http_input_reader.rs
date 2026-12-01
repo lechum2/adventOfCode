@@ -1,17 +1,21 @@
-use reqwest::header;
+use reqwest::cookie::Jar;
 use std::fs;
+use std::sync::Arc;
 
 pub fn get_input(year: i32, day: i32, separator: &str) -> Vec<String> {
     let token = fs::read_to_string("token").expect("Could not read token file");
-    let mut header_value =
-        header::HeaderValue::from_str(format!("session={token}").trim()).unwrap();
-    header_value.set_sensitive(true);
-    let mut headers = header::HeaderMap::new();
-    headers.insert("Cookie", header_value);
+    let url = "https://adventofcode.com".parse::<reqwest::Url>().unwrap();
+    let cookie_str = format!(
+        "session={token}; Domain=.adventofcode.com; Path=/; Expires=Fri, 31 Dec 2027 08:35:37 GMT; Secure; HttpOnly; SameSite=Lax"
+    );
+
+    let jar = Arc::new(Jar::default());
+    jar.add_cookie_str(&cookie_str, &url);
     let client = reqwest::blocking::Client::builder()
-        .default_headers(headers)
+        .cookie_provider(jar)
         .build()
-        .unwrap();
+        .expect("Failed to build client");
+
     let response = client
         .get(format!("https://adventofcode.com/{year}/day/{day}/input"))
         .send()
