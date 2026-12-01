@@ -1,0 +1,13 @@
+[package]
+name = "advent_of_code2026"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
+name = "input_reader"
+path = "src/http_input_reader.rs"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+reqwest = { version = "0.13", features = ["blocking", "native-tls"] }
