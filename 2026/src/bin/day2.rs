@@ -1,13 +1,18 @@
 fn main() {
     let input_vector = input_reader::get_input(2026, 2, "\n");
+    let total_distance = get_total_distance(&input_vector[0]);
+    println!("Total distance for input is: {}", total_distance);
+}
+
+fn get_total_distance(input: &str) -> i32 {
     let mut start_position = 'r';
     let mut total_distance = 0;
-    for c in input_vector[0].chars() {
+    for c in input.chars() {
         let distance = get_distance(start_position, c);
         total_distance += distance;
         start_position = c;
     }
-    println!("Total distance: {}", total_distance);
+    total_distance
 }
 
 fn get_distance(left: char, right: char) -> i32 {
