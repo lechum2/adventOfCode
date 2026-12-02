@@ -1,7 +1,25 @@
 fn main() {
     let input_vector = input_reader::get_input(2026, 2, "\n");
-    let total_distance = get_total_distance(&input_vector[0]);
+    let original_program = &input_vector[0];
+    let total_distance = get_total_distance(original_program);
     println!("Total distance for input is: {}", total_distance);
+
+    let mut old_program = original_program.clone();
+    let initial_instruction = 'r';
+    for i in 0..original_program.len() {
+        highest_distance_iter = i;
+        highest_distance = 0;
+        for j in i+1..original_program.len() {
+            let distance = get_distance(old_program.chars().nth(i).unwrap(), old_program.chars().nth(j).unwrap());
+            if distance > highest_distance {
+                highest_distance = distance;
+                highest_distance_iter = j;
+            }
+            if highest_distance == 6 {
+                break;
+            }
+        }
+    }
 }
 
 fn get_total_distance(input: &str) -> i32 {
