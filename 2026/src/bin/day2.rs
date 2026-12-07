@@ -1,29 +1,46 @@
+use std::collections::HashMap;
+
+const SEQUENCE: &str = "roygbv";
+const START_POSITION: char = 'r';
+
 fn main() {
     let input_vector = input_reader::get_input(2026, 2, "\n");
     let original_program = &input_vector[0];
     let total_distance = get_total_distance(original_program);
     println!("Total distance for input is: {}", total_distance);
 
-    let mut old_program = original_program.clone();
-    let initial_instruction = 'r';
-    for i in 0..original_program.len() {
-        highest_distance_iter = i;
-        highest_distance = 0;
-        for j in i+1..original_program.len() {
-            let distance = get_distance(old_program.chars().nth(i).unwrap(), old_program.chars().nth(j).unwrap());
-            if distance > highest_distance {
-                highest_distance = distance;
-                highest_distance_iter = j;
-            }
-            if highest_distance == 6 {
-                break;
-            }
+    let rearranged_program = rearange_for_highest_distance(original_program);
+    let total_distance_rearranged = get_total_distance(&rearranged_program);
+    println!(
+        "Total distance for rearranged input is: {}",
+        total_distance_rearranged
+    );
+}
+
+fn rearange_for_highest_distance(program: &str) -> String {
+    let mut waypoints: HashMap<char, i32> = HashMap::new();
+    for waypoint in program.chars() {
+        let count = waypoints.entry(waypoint).or_insert(1);
+        *count += 1;
+    }
+    let mut resulting_program = String::new();
+    for _num in 1..*waypoints.get(&START_POSITION).unwrap() {
+        resulting_program.push(START_POSITION);
+    }
+    let after_start_sequence = SEQUENCE.chars().filter(|c| *c != START_POSITION);
+    for way in after_start_sequence.rev() {
+        if !waypoints.contains_key(&way) {
+            continue;
+        }
+        for _num in 1..*waypoints.get(&way).unwrap() {
+            resulting_program.push(way);
         }
     }
+    resulting_program
 }
 
 fn get_total_distance(input: &str) -> i32 {
-    let mut start_position = 'r';
+    let mut start_position = START_POSITION;
     let mut total_distance = 0;
     for c in input.chars() {
         let distance = get_distance(start_position, c);
@@ -34,7 +51,7 @@ fn get_total_distance(input: &str) -> i32 {
 }
 
 fn get_distance(left: char, right: char) -> i32 {
-    let sequence = "roygbv";
+    let sequence = SEQUENCE;
     let left_index = sequence.find(left).expect("Char is not in the sequence") as i32;
     let right_index = sequence.find(right).expect("Char is not in the sequence") as i32;
     if left_index < right_index {
@@ -64,5 +81,11 @@ mod tests {
     fn get_distance_when_same_in_the_sequence() {
         let result = get_distance('o', 'o');
         assert_eq!(result, 6);
+    }
+
+    #[test]
+    fn rearange_for_highest_distance_test() {
+        let result = super::rearange_for_highest_distance("vrvbvg");
+        assert_eq!(result, "rvvvbg");
     }
 }
