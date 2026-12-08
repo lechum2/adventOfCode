@@ -5,7 +5,7 @@ fn main() {
         let line = forest.iter().nth(y).unwrap();
         for x in 0..line.len() {
             if line.chars().nth(x).unwrap() == '#' {
-                for next in x+1..line.len() {
+                for next in (x+1)..line.len() {
                     if line.chars().nth(next).unwrap() == '#' {
                         let distance = next - x;
                         if y + distance >= forest.len() {
