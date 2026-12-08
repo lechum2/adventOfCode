@@ -24,6 +24,9 @@ pub fn get_input(year: i32, day: i32, separator: &str) -> Vec<String> {
         .unwrap();
     let mut input_vector = Vec::new();
     for s in response.split(separator) {
+        if s.is_empty() {
+            continue;
+        }
         input_vector.push(s.to_owned());
     }
     input_vector
