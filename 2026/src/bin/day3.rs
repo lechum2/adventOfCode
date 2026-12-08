@@ -2,6 +2,11 @@ fn main() {
     let forest = input_reader::get_input(2026, 3, "\n");
     let square_count = get_straight_square_count(&forest);
     println!("Total squares found: {}", square_count);
+    let all_square_count = get_all_square_count(&forest);
+    println!(
+        "Total squares found (including rotated): {}",
+        all_square_count
+    );
 }
 
 fn get_all_square_count(forest: &Vec<String>) -> usize {
@@ -12,11 +17,29 @@ fn get_all_square_count(forest: &Vec<String>) -> usize {
             if line.chars().nth(x).unwrap() != '#' {
                 continue;
             }
-
+            for nextx in (x + 1)..line.len() {
+                for nexty in y..forest.len() {
+                    if !is_tree(forest, nextx, nexty) {
+                        continue;
+                    }
+                    if is_tree(forest, x - nexty + y, y + nextx - x)
+                        && is_tree(forest, nextx - nexty + y, nexty + nextx - x)
+                    {
+                        square_count += 1;
+                    }
+                }
+            }
         }
     }
 
     square_count
+}
+
+fn is_tree(forest: &Vec<String>, x: usize, y: usize) -> bool {
+    if y >= forest.len() || x >= forest.iter().nth(y).unwrap().len() {
+        return false;
+    }
+    forest.iter().nth(y).unwrap().chars().nth(x).unwrap() == '#'
 }
 
 fn get_straight_square_count(forest: &Vec<String>) -> usize {
@@ -33,23 +56,7 @@ fn get_straight_square_count(forest: &Vec<String>) -> usize {
                     if y + distance >= forest.len() {
                         continue;
                     }
-                    if forest
-                        .iter()
-                        .nth(y + distance)
-                        .unwrap()
-                        .chars()
-                        .nth(x)
-                        .unwrap()
-                        == '#'
-                        && forest
-                            .iter()
-                            .nth(y + distance)
-                            .unwrap()
-                            .chars()
-                            .nth(next)
-                            .unwrap()
-                            == '#'
-                    {
+                    if is_tree(forest, x, y + distance) && is_tree(forest, next, y + distance) {
                         square_count += 1;
                     }
                 }
