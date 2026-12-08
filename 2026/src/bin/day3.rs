@@ -22,8 +22,15 @@ fn get_all_square_count(forest: &Vec<String>) -> usize {
                     if !is_tree(forest, nextx, nexty) {
                         continue;
                     }
-                    if is_tree(forest, x - nexty + y, y + nextx - x)
-                        && is_tree(forest, nextx - nexty + y, nexty + nextx - x)
+                    let cx = ((x + y) as isize) - (nexty as isize);
+                    let cy = ((y + nextx) as isize) - (x as isize);
+                    let dx = ((nextx + y) as isize) - (nexty as isize);
+                    let dy = ((nexty + nextx) as isize) - (x as isize);
+                    if cx < 0 || cy < 0 || dx < 0 || dy < 0 {
+                        continue;
+                    }
+                    if is_tree(forest, cx.cast_unsigned(), cy.cast_unsigned())
+                        && is_tree(forest, dx.cast_unsigned(), dy.cast_unsigned())
                     {
                         square_count += 1;
                     }
