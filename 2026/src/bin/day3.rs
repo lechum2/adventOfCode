@@ -1,18 +1,38 @@
 fn main() {
     let forest = input_reader::get_input(2026, 3, "\n");
+    let square_count = get_straight_squarares_count(&forest);
+    println!("Total squares found: {}", square_count);
+}
+
+fn get_straight_squarares_count(forest: &Vec<String>) -> usize {
     let mut square_count = 0;
     for y in 0..forest.len() {
         let line = forest.iter().nth(y).unwrap();
         for x in 0..line.len() {
             if line.chars().nth(x).unwrap() == '#' {
-                for next in (x+1)..line.len() {
+                for next in (x + 1)..line.len() {
                     if line.chars().nth(next).unwrap() == '#' {
                         let distance = next - x;
                         if y + distance >= forest.len() {
                             continue;
                         }
-                        if forest.iter().nth(y + distance).unwrap().chars().nth(x).unwrap() == '#'
-                            && forest.iter().nth(y + distance).unwrap().chars().nth(next).unwrap() == '#' {
+                        if forest
+                            .iter()
+                            .nth(y + distance)
+                            .unwrap()
+                            .chars()
+                            .nth(x)
+                            .unwrap()
+                            == '#'
+                            && forest
+                                .iter()
+                                .nth(y + distance)
+                                .unwrap()
+                                .chars()
+                                .nth(next)
+                                .unwrap()
+                                == '#'
+                        {
                             square_count += 1;
                         }
                     }
@@ -20,5 +40,5 @@ fn main() {
             }
         }
     }
-    println!("Total squares found: {}", square_count);
+    square_count
 }
