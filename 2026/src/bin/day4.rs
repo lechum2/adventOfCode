@@ -3,7 +3,11 @@ fn main() {
 }
 
 fn get_instruction_number(barcode: &str) -> usize {
-    get_instruction(barcode).len()
+    let instruction = get_instruction(barcode);
+    if instruction.is_empty() {
+        return 1;
+    }
+    instruction.len()
 }
 
 fn get_instruction(barcode: &str) -> String {
@@ -23,6 +27,7 @@ fn get_instruction(barcode: &str) -> String {
 #[cfg(test)]
 mod tests {
     use crate::get_instruction;
+    use crate::get_instruction_number;
 
     #[test]
     fn get_instruction_when_only_one_letter() {
@@ -40,5 +45,17 @@ mod tests {
     fn get_instruction_when_no_blank_between() {
         let result = get_instruction("??bvr??");
         assert_eq!(result, "bvr");
+    }
+
+    #[test]
+    fn get_instruction_when_two_letters_repeated() {
+        let result = get_instruction("bvbvbvbvbv");
+        assert_eq!(result, "bv");
+    }
+
+    #[test]
+    fn get_instruction_number_when_only_blanks() {
+        let result = get_instruction_number("?????");
+        assert_eq!(result, 1);
     }
 }
