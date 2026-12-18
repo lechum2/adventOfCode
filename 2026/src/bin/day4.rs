@@ -58,4 +58,16 @@ mod tests {
         let result = get_instruction_number("?????");
         assert_eq!(result, 1);
     }
+
+    #[test]
+    fn get_instruction_when_letters_split_by_blanks() {
+        let result = get_instruction("o??v???y");
+        assert_eq!(result, "ovyvo");
+    }
+
+    #[test]
+    fn get_instruction_when_letters_together_and_split_by_blanks() {
+        let result = get_instruction("??bg?v??");
+        assert_eq!(result, "bvbg");
+    }
 }
