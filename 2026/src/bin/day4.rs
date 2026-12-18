@@ -12,9 +12,10 @@ fn get_instruction(barcode: &str) -> String {
         if c == '?' {
             continue;
         }
-        if instruction.is_empty() {
-            instruction.push(c);
+        if instruction.ends_with(c) {
+            continue;
         }
+        instruction.push(c);
     }
     instruction
 }
@@ -24,8 +25,20 @@ mod tests {
     use crate::get_instruction;
 
     #[test]
-    fn get_instruction_number_when_only_one_letter() {
+    fn get_instruction_when_only_one_letter() {
         let result = get_instruction("??b?????");
         assert_eq!(result, "b");
+    }
+
+    #[test]
+    fn get_instruction_when_only_one_letter_repeated() {
+        let result = get_instruction("??b??bb?");
+        assert_eq!(result, "b");
+    }
+
+    #[test]
+    fn get_instruction_when_no_blank_between() {
+        let result = get_instruction("??bvr??");
+        assert_eq!(result, "bvr");
     }
 }
