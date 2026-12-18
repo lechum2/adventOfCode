@@ -1,0 +1,31 @@
+fn main() {
+    let barcodes = input_reader::get_input(2026, 3, "\n");
+}
+
+fn get_instruction_number(barcode: &str) -> usize {
+    get_instruction(barcode).len()
+}
+
+fn get_instruction(barcode: &str) -> String {
+    let mut instruction = String::from("");
+    for c in barcode.chars() {
+        if c == '?' {
+            continue;
+        }
+        if instruction.is_empty() {
+            instruction.push(c);
+        }
+    }
+    instruction
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::get_instruction;
+
+    #[test]
+    fn get_instruction_number_when_only_one_letter() {
+        let result = get_instruction("??b?????");
+        assert_eq!(result, "b");
+    }
+}
