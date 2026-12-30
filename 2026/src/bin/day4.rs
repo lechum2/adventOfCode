@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 fn main() {
     let barcodes = input_reader::get_input(2026, 3, "\n");
 }
@@ -11,15 +13,27 @@ fn get_instruction_number(barcode: &str) -> usize {
 }
 
 fn get_instruction(barcode: &str) -> String {
-    let mut instruction = String::from("");
+    let mut instruction: HashMap<i32, char> = HashMap::new();
+    let mut index = 0;
     for c in barcode.chars() {
         if c == '?' {
             continue;
         }
-        if instruction.ends_with(c) {
-            continue;
+        if instruction.contains_value(&c) {
+            if instruction.len() == 1 {
+                contiue;
+            } else {
+                if index % instruction.iter().find(predicate) == 0 {
+                    continue;
+                } else {
+
+                }
+            }
         }
-        instruction.push(c);
+
+
+        instruction.entry(0).or_insert(c);
+        index += 1;
     }
     instruction
 }
